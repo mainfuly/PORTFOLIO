@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Professional Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. Premium Variables --- */
+        :root {
+            --primary-dark: #0f172a; 
+            --primary-light: #334155;
+            --accent-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --accent-hover: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            --bg-body: #f8fafc;      
+            --bg-card: #ffffff;
+            --text-heading: #1e293b;     
+            --text-body: #64748b;    
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; } 
+
+        body {
+            font-family: 'Sarabun', 'Prompt', sans-serif;
+            color: var(--text-body);
+            background-color: var(--bg-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Prompt', sans-serif; color: var(--text-heading); }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: var(--radius-md); }
+
+        /* --- 2. Navigation --- */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { 
+            font-size: 0.95rem; 
+            font-weight: 500; 
+            color: var(--primary-light);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 0; background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: #2563eb; }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-heading); }
+
+        /* --- 3. Hero Section --- */
+        .hero {
+            padding: 180px 1.5rem 100px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f5f9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNjYmQ1ZTEiIGZpbGwtb3BhY2l0eT0iMC4yIi8+PC9zdmc+');
+            opacity: 0.5;
+            z-index: 0;
+            animation: moveBackground 100s linear infinite;
+        }
+
+        @keyframes moveBackground { from {transform: translate(0,0);} to {transform: translate(100px, 100px);} }
+
+        .hero .container { position: relative; z-index: 1; }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-body);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent-gradient);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.5);
+        }
+
+        /* --- 4. Section Styling --- */
+        section { padding: 100px 1.5rem; border-bottom: none; }
+        section:nth-child(even) { background-color: #fff; }
+        section:nth-child(odd) { background-color: #f8fafc; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 6px;
+            background: var(--accent-gradient); 
+            margin: 15px auto 0; border-radius: 3px;
+        }
+
+        /* --- 5. Cards --- */
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column; 
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 220px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card img, .card-img-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-radius: 0;
+        }
+        
+        .card:hover img { transform: scale(1.05); }
+
+        .card-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; 
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-body);
+            margin-bottom: 1.5rem;
+            flex-grow: 1; 
+            font-weight: 300;
+        }
+
+        .tag-container { margin-bottom: 1.5rem; }
+        .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid #dbeafe;
+        }
+
+        .card-link-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--accent-gradient);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.9rem 1.5rem;
+            border-radius: 12px;
+            margin-top: auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .card-link-btn span { margin-left: 8px; transition: transform 0.3s; }
+        .card-link-btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
+        .card-link-btn:hover span { transform: translateX(5px); }
+
+        /* --- Lightbox Styles --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active { display: flex; opacity: 1; }
+
+        .lightbox-content-wrapper {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+
+        .lightbox.active .lightbox-content { transform: scale(1); }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.3s;
+        }
+        .close-lightbox:hover { color: #2563eb; }
+
+        /* Navigation Arrows for Gallery */
+        .lightbox-nav {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -50px;
+            color: white;
+            font-weight: bold;
+            font-size: 30px;
+            transition: 0.3s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            z-index: 10001;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover { background-color: rgba(37, 99, 235, 0.8); }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* ซ่อนปุ่มถ้ามีรูปเดียว */
+        .lightbox-nav.hidden { display: none; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 140px; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); flex-direction: column; padding: 2rem; box-shadow: var(--shadow-md); text-align: center; gap: 1.5rem; }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 20px; }
+            .prev { left: 10px; }
+            .next { right: 10px; }
+            /* ปรับความสูงช่องภาพให้เล็กลงในมือถือ */
+            .ratecard-single-wrapper .card-img-wrapper { height: 280px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">PORTFOLIO.Thaksaphol</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#landingpage" onclick="toggleMenu()">Web Design</a></li>
+                <li><a href="#campaign" onclick="toggleMenu()">Campaigns</a></li>
+                <li><a href="#graphic" onclick="toggleMenu()">Graphic</a></li>
+                <li><a href="#schedule" onclick="toggleMenu()">Planning</a></li>
+                <li><a href="#ratecard" onclick="toggleMenu()">Rate Card</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Strategic Design<br>for Business Growth</h1>
+            <p>รวบรวมผลงานการออกแบบ UX/UI การวางแผน และกลยุทธ์ทางธุรกิจ<br>ที่ผสมผสานความคิดสร้างสรรค์เข้ากับผลลัพธ์ที่วัดค่าได้</p>
+            <a href="#landingpage" class="btn">Explore My Work</a>
+        </div>
+    </section>
+
+    <section id="landingpage">
+        <div class="container">
+            <h2 class="section-title">01. Landing Page Design</h2>
+            <div class="grid-gallery">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/Neutrogena-visiblepage1/" target="_blank">
+                            <img src="https://i.postimg.cc/3xmtD537/Screenshot-2569-02-13-at-4-54-42-PM.png" alt="Neutrogena Project">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Neutrogena Conversion Page</h3>
+                        <p>ออกแบบ UX/UI เน้น Conversion Rate Optimization (CRO) เพื่อเพิ่มยอดขาย ใช้โครงสร้าง Sale Page มาตรฐานสากล</p>
+                        <div class="tag-container"><span class="tag">Web Design</span> <span class="tag">UX/UI</span></div>
+                        <a href="https://mainfuly.github.io/Neutrogena-visiblepage1/" target="_blank" class="card-link-btn">
+                            Visit Website <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/Neutrogena-DeepCleanAcnepage1/" target="_blank">
+                            <img src="https://i.postimg.cc/FKFntCXT/Screenshot-2569-02-13-at-4-57-27-PM.png" alt="Lead Generation Project">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Lead Generation Page</h3>
+                        <p>หน้า Landing Page สำหรับเก็บ Data ลูกค้า (Leads) พร้อมระบบ Integration กับ CRM เพื่อทำ Email Marketing ต่อเนื่อง</p>
+                        <div class="tag-container"><span class="tag">Marketing Tech</span></div>
+                        <a href="https://mainfuly.github.io/Neutrogena-DeepCleanAcnepage1/" target="_blank" class="card-link-btn">
+                            View Case Study <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/landing-page3-Dr.pong-serumgen2/" target="_blank">
+                            <img src="https://i.postimg.cc/8cf0KFgs/Screenshot-2569-02-13-at-5-05-32-PM.png" alt="New Project 3">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>E-Commerce Landing Page</h3>
+                        <p>ออกแบบหน้าร้านค้าออนไลน์ที่เน้นการใช้งานง่าย (User Friendly) และรองรับการแสดงผลทุกหน้าจอ</p>
+                        <div class="tag-container"><span class="tag">E-Commerce</span> <span class="tag">Design</span></div>
+                        <a href="https://mainfuly.github.io/landing-page3-Dr.pong-serumgen2/" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://truffleat.co.th/pages/caviar-catering" target="_blank">
+                            <img src="https://i.postimg.cc/2yXB661w/Screenshot-2569-02-04-at-6-30-00-PM.png" alt="New Project 4">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Corporate Website</h3>
+                        <p>ตัวอย่างผลงาน: เว็บไซต์องค์กรที่เน้นความน่าเชื่อถือ สื่อสาร Brand Identity ได้อย่างชัดเจนและทันสมัย</p>
+                        <div class="tag-container"><span class="tag">Corporate</span> <span class="tag">Branding</span></div>
+                        <a href="https://truffleat.co.th/pages/caviar-catering" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="campaign">
+        <div class="container">
+            <h2 class="section-title">02. Advertising Campaign</h2>
+            <div class="grid-gallery">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/port-portfolio-2/" target="_blank">
+                            <img src="https://i.postimg.cc/gj92BZ6Y/report-deepclean.png" alt="Campaign Ad 4">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Deep Clean Campaign Performance </h3>
+                        <p>"วางกลยุทธ์" ด้วย Data Insight เบื้องหลังการ Optimize Performance Marketing แคมเปญให้ได้ ROAS 12.3x วิเคราะห์ลึกถึงระดับ Keyword และพฤติกรรมการใช้งาน Device ของลูกค้า</p>
+                        <div class="tag-container"><span class="tag">Video Content</span> <span class="tag">Viral</span></div>
+                        <a href="https://mainfuly.github.io/port-portfolio-2/" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/-reportfacebook01/" target="_blank">
+                            <img src="https://i.postimg.cc/dtgcRYrv/hn-areportfacebook.png" alt="Campaign Ad">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Caviar Sale Campaign</h3>
+                        <p>แคมเปญกระตุ้นยอดขายประจำไตรมาส วางแผน Media Buying และ Creative Direction ครบวงจร</p>
+                        <div class="tag-container"><span class="tag">Facebook Ads</span> <span class="tag">Copywriting</span></div>
+                        <a href="https://mainfuly.github.io/-reportfacebook01/" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/-reportfacebook02-copy/" target="_blank">
+                            <img src="https://i.postimg.cc/65rFZvWq/hn-areportfacebook02.png" alt="Campaign Ad 2">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>White Truffle Campaign</h3>
+                        <p>ตัวอย่างแคมเปญที่ 2: การบริหารจัดการ Budget และการวิเคราะห์ Keyword เพื่อเพิ่ม ROI สูงสุด</p>
+                        <div class="tag-container"><span class="tag">Facebook Ads</span> <span class="tag">Analytics</span></div>
+                        <a href="https://mainfuly.github.io/-reportfacebook02-copy/" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://mainfuly.github.io/Port-portfolio01/" target="_blank">
+                            <img src="https://i.postimg.cc/h4ZTDyWN/Screenshot_2569_02_04_at_12_44_05_PM.png" alt="Campaign Ad 3">
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <h3>Performance Marketing</h3>
+                        <p>ทำ Performance Marketing เพื่อทำKPI สินค้า ให้สูงสุด ในระยะเวลา</p>
+                        <div class="tag-container"><span class="tag">Influencer</span> <span class="tag">PR</span></div>
+                        <a href="https://mainfuly.github.io/Port-portfolio01/" target="_blank" class="card-link-btn">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="graphic">
+        <div class="container">
+            <h2 class="section-title">03. Graphic & content </h2>
+            <div class="grid-gallery">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://i.postimg.cc/nzfbDbsd/Graphic_content02.jpg" alt="Graphic Design">
+                    </div>
+                    <div class="card-content">
+                        <h3>Brand CI & Social Artwork</h3>
+                        <p>"การสร้างสรรค์ชิ้นงานโฆษณา (Artwork) และเนื้อหา (Content) ที่มุ่งเน้นการสร้างการมีส่วนร่วม (Engagement) และเปลี่ยนกลุ่มเป้าหมายให้เป็นลูกค้าบนแพลตฟอร์มออนไลน์"</p>
+                        <div class="tag-container"><span class="tag">Creative</span> <span class="tag">Branding</span></div>
+                        
+                        <button onclick="openLightbox([
+                            'https://i.postimg.cc/W3cLkLDW/Graphic_content01.jpg',
+                            'https://i.postimg.cc/nzfbDbsd/Graphic_content02.jpg',
+                            'https://i.postimg.cc/cHGynyKk/Graphic_content03.jpg',
+                            'https://i.postimg.cc/50WdCdHn/Graphic_content04.jpg',
+                            'https://i.postimg.cc/Z5NbzYpD/sanea-khxng-branding.jpg' 
+                        ])" class="card-link-btn">
+                            View Gallery <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">04. Planning & Management</h2>
+            <div class="grid-gallery">
+                <div class="card">
+                    <div class="card-img-wrapper" onclick="openLightbox('https://i.postimg.cc/fRqrx4PH/Planning-November.jpg')">
+                        <img src="https://i.postimg.cc/fRqrx4PH/Planning-November.jpg" alt="Content Plan">
+                    </div>
+                    <div class="card-content">
+                        <h3>ตัวอย่าง Content Calendar 2024</h3>
+                        <p>แผนการโพสต์รายเดือนและ Timeline การทำงานอย่างละเอียด จัดลำดับความสำคัญของ Content Pillar</p>
+                        <div class="tag-container"><span class="tag">Planning</span></div>
+                        
+                        <a href="javascript:void(0)" onclick="openLightbox('https://i.postimg.cc/fRqrx4PH/Planning-November.jpg')" class="card-link-btn">
+                            View Full Plan <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper" onclick="openLightbox('https://i.postimg.cc/9QrFC2H5/Project-Workflow.webp')">
+                        <img src="https://i.postimg.cc/9QrFC2H5/Project-Workflow.webp" alt="Agile Workflow">
+                    </div>
+                    <div class="card-content">
+                        <h3>Project Workflow</h3>
+                        <p>ตัวอย่างการบริหารโปรเจกต์แบบ Agile แสดงขั้นตอนการทำงานตั้งแต่เริ่มต้นจนจบงาน (End-to-End)</p>
+                        <div class="tag-container"><span class="tag">Management</span> <span class="tag">Agile</span></div>
+                        
+                        <a href="javascript:void(0)" onclick="openLightbox('https://i.postimg.cc/9QrFC2H5/Project-Workflow.webp')" class="card-link-btn">
+                            View Process <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper" onclick="openLightbox('https://i.postimg.cc/GmdHg85d/Workflow-caviar.webp')">
+                        <img src="https://i.postimg.cc/GmdHg85d/Workflow-caviar.webp" alt="Workflow Caviar">
+                    </div>
+                    <div class="card-content">
+                        <h3>Workflow </h3>
+                        <p>แผนผังกระบวนการทำงานสำหรับธุรกิจ ตั้งแต่การจัดการ Stock, การรับออเดอร์ ไปจนถึงการจัดส่งแบบ Cold Chain เพื่อออกแบบแคมเปญในแต่ละขั้นตอน</p>
+                        <div class="tag-container"><span class="tag">Operation</span> <span class="tag">Workflow</span></div>
+                        
+                        <button onclick="openLightbox('https://i.postimg.cc/GmdHg85d/Workflow-caviar.webp')" class="card-link-btn">
+                            View Workflow <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="ratecard">
+        <div class="container">
+            <h2 class="section-title">05. Rate Card</h2>
+            
+            <div class="ratecard-single-wrapper" style="max-width: 800px; margin: 0 auto;">
+                <div class="card">
+                    <div class="card-img-wrapper" style="height: 450px;">
+                        <a href="https://drive.google.com/file/d/1-CiLiYiygD6GZg_ZQcqIlyaKPmJcHqHp/view?usp=sharing" target="_blank" title="คลิกเพื่อเปิดไฟล์ PDF" style="display: block; width: 100%; height: 100%;">
+                            <img src="https://i.postimg.cc/5t7n5zN7/Rate-Card.jpg" alt="Rate Card PDF Cover">
+                        </a>
+                    </div>
+                    <div class="card-content" style="text-align: center;">
+                        <h3>Standard Rate Card & Packages</h3>
+                        <p>รายละเอียดราคามาตรฐานสำหรับการออกแบบกราฟิก จัดทำแคมเปญ ดูแลเนื้อหาคอนเทนต์ และแพ็กเกจบริการแบบครบวงจร (Full-Service)</p>
+                        <div class="tag-container" style="justify-content: center; display: flex; gap: 10px;">
+                            <span class="tag">Rate Card</span> 
+                            <span class="tag">Service</span>
+                            <span class="tag" style="background:#fee2e2; color:#ef4444; border-color:#fecaca;">PDF</span>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1-CiLiYiygD6GZg_ZQcqIlyaKPmJcHqHp/view?usp=sharing" target="_blank" class="card-link-btn" style="max-width: 300px; margin: 0 auto;">
+                            Open PDF File <span style="font-size: 1.1rem;">📄</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 My Portfolio. Created with Passion & Precision.</p>
+    </footer>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="close-lightbox" onclick="closeLightbox(event)">&times;</span>
+        
+        <a class="lightbox-nav prev" onclick="changeSlide(-1, event)">&#10094;</a>
+        
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-content" id="lightbox-img" src="" onclick="event.stopPropagation()">
+        </div>
+        
+        <a class="lightbox-nav next" onclick="changeSlide(1, event)">&#10095;</a>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            var nav = document.getElementById("navLinks");
+            nav.classList.toggle("active");
+        }
+
+        let currentGalleryImages = []; 
+        let currentImageIndex = 0;     
+
+        function openLightbox(source) {
+            var lightbox = document.getElementById("lightbox");
+            var lightboxImg = document.getElementById("lightbox-img");
+            var prevBtn = document.querySelector(".prev");
+            var nextBtn = document.querySelector(".next");
+            
+            if (Array.isArray(source)) {
+                currentGalleryImages = source;
+                currentImageIndex = 0; 
+                lightboxImg.src = currentGalleryImages[0];
+                
+                prevBtn.classList.remove("hidden");
+                nextBtn.classList.remove("hidden");
+            } else {
+                currentGalleryImages = [source];
+                currentImageIndex = 0;
+                lightboxImg.src = source;
+                
+                prevBtn.classList.add("hidden");
+                nextBtn.classList.add("hidden");
+            }
+            
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden"; 
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target.id === 'lightbox-img') return;
+            
+            var lightbox = document.getElementById("lightbox");
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "auto"; 
+        }
+
+        function changeSlide(n, event) {
+            if (event) event.stopPropagation(); 
+            
+            currentImageIndex += n;
+
+            if (currentImageIndex >= currentGalleryImages.length) {
+                currentImageIndex = 0;
+            }
+            if (currentImageIndex < 0) {
+                currentImageIndex = currentGalleryImages.length - 1;
+            }
+
+            var lightboxImg = document.getElementById("lightbox-img");
+            
+            lightboxImg.style.opacity = 0;
+            setTimeout(() => {
+                lightboxImg.src = currentGalleryImages[currentImageIndex];
+                lightboxImg.style.opacity = 1;
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
